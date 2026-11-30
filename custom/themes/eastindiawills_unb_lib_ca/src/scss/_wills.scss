@@ -211,6 +211,12 @@
     font-weight: 600;
   }
 
+  // The input is taller than Bootstrap's, with the extra room above its
+  // text, so typed text sits clear of the floated label; the resting label
+  // is nudged down to match.
+  $search-pad-top: .875rem;
+  $search-pad-bottom: .5rem;
+
   // The search field's label: sits over the input like placeholder text at
   // rest, then floats up to straddle the input's top border - shrunk, and
   // out of the way - once the field is focused or has a value (the
@@ -222,9 +228,14 @@
   .eiw-search-field {
     position: relative;
 
+    .form-control {
+      padding-top: $search-pad-top;
+      padding-bottom: $search-pad-bottom;
+    }
+
     label {
       position: absolute;
-      top: 50%;
+      top: calc(50% + #{($search-pad-top - $search-pad-bottom) * .5});
       left: calc(#{$input-padding-x} + #{$input-border-width});
       transform: translateY(-50%);
       transform-origin: left center;
