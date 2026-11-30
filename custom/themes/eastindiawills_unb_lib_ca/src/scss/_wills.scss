@@ -267,8 +267,11 @@
     flex-wrap: wrap;
     gap: .75rem;
 
+    // As tall as the search input (same font, line height and border), the
+    // input's padding split evenly so the text stays centred.
     .btn.form-control {
       width: auto;
+      padding-block: ($search-pad-top + $search-pad-bottom) * .5;
     }
   }
 
