@@ -34,6 +34,15 @@
 
 // Broad and site-wide rules (careful here).
 
+// A view's result count ("Displaying 1 - 50 of 1479"): small and grey, so it
+// reads as a note rather than a heading. Wrapped in this class by the
+// views' "result" header and footer areas.
+.eiw-view-count {
+  font-family: $eiw-font-sans;
+  font-size: .875rem * $eiw-type-scale;
+  color: $gray-700;
+}
+
 // Always reserve room for the vertical scrollbar, so the centred header,
 // content and footer don't jump sideways between pages that scroll (e.g.
 // /wills) and pages that don't (e.g. /about).

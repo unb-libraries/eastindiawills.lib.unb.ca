@@ -8,11 +8,11 @@
 // see eastindiawills_unb_lib_ca_preprocess_field()).
 
 // A field label: also the related wills heading. Uppercase sets large, so
-// it sits a step below the value text (~19px over ~23px), not far below:
+// it sits a step below the value text (~19px over ~22px), not far below:
 // it has to hold its own above long values (notes, sources).
 @mixin eiw-record-label {
   font-family: $eiw-font-sans;
-  font-size: .9375rem * $eiw-type-scale;
+  font-size: 1.0625rem * $eiw-type-scale;
   font-weight: 600;
   letter-spacing: .03em;
   line-height: 1.4;
@@ -26,7 +26,7 @@
 @mixin eiw-runin-label {
   @include eiw-record-label;
   margin-right: .375rem;
-  font-size: .8125rem * $eiw-type-scale;
+  font-size: .9375rem * $eiw-type-scale;
   font-style: normal;
 }
 
@@ -48,9 +48,20 @@
     }
   }
 
-  ul,
   ol {
-    padding-left: 0;
+    padding-left: 1.25em;
+  }
+
+  // Bulleted lists (e.g. a voyage's references, a ship's sources) as a
+  // list, with small grey square markers; this overrides the site-wide
+  // "ul { list-style: none }".
+  ul {
+    padding-left: 1.25em;
+    list-style: square;
+
+    > li::marker {
+      color: $gray-600;
+    }
   }
 
   li + li {

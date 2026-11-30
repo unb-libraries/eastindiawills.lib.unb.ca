@@ -882,7 +882,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: false
-          content: 'Displaying @start - @end of @total'
+          content: '<span class="eiw-view-count">Displaying @start - @end of @total</span>'
       footer:
         result:
           id: result
@@ -893,7 +893,7 @@ display:
           admin_label: ''
           plugin_id: result
           empty: false
-          content: 'Displaying @start - @end of @total'
+          content: '<span class="eiw-view-count">Displaying @start - @end of @total</span>'
       display_extenders: {  }
     cache_metadata:
       max-age: -1

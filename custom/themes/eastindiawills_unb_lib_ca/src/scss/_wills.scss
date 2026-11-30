@@ -301,8 +301,6 @@
   }
 
   .view-header {
-    font-size: $font-size-sm;
-    color: $gray-700;
     margin-bottom: 1rem;
   }
 
@@ -314,11 +312,8 @@
     margin-bottom: 1.5rem;
   }
 
-  // Result summary repeats above and below the table ("Displaying X of Y");
-  // match it to .view-header above so it doesn't read as a heading.
+  // The result summary repeats below the table (see .eiw-view-count).
   .view-footer {
-    font-size: $font-size-sm;
-    color: $gray-700;
     margin-bottom: 1.5rem;
   }
 
