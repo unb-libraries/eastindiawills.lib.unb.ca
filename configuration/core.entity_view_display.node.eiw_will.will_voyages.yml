@@ -43,6 +43,7 @@ content:
     weight: 0
     region: content
 hidden:
+  eiw_voyage_map: true
   field_additional_names: true
   field_court: true
   field_date_of_probate: true

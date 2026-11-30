@@ -25,6 +25,7 @@ content:
     weight: 100
     region: content
 hidden:
+  eiw_voyage_map: true
   field_confidence: true
   field_description: true
   field_notes: true

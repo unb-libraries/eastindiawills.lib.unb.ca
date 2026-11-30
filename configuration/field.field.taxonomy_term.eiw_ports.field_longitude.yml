@@ -16,8 +16,8 @@ translatable: false
 default_value: {  }
 default_value_callback: ''
 settings:
-  min: '-180'
-  max: '180'
+  min: -180.0
+  max: 180.0
   prefix: ''
   suffix: ''
 field_type: decimal
