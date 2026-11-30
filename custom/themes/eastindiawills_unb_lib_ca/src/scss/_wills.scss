@@ -261,16 +261,19 @@
     }
   }
 
+  // The search field takes the room the buttons leave, up to a comfortable
+  // reading width, rather than the input's default 30 characters.
+  .form-item-search-api-fulltext {
+    flex: 1 1 18rem;
+    max-width: 40rem;
+  }
+
   .form-control:not(.btn) {
     border-color: $gray-300;
 
     &:focus {
       border-color: $eiw-ink;
       box-shadow: none;
-    }
-
-    @include media-breakpoint-up(md) {
-      min-width: 18rem;
     }
   }
 
