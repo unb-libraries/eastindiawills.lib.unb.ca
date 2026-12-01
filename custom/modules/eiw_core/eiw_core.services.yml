@@ -16,3 +16,7 @@ services:
     arguments: ['@current_user', '@current_route_match']
     tags:
       - { name: event_subscriber }
+  eiw_core.route_subscriber:
+    class: Drupal\eiw_core\Routing\RouteSubscriber
+    tags:
+      - { name: event_subscriber }
