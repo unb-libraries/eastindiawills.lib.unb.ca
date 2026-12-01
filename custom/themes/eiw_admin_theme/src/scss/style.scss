@@ -5,3 +5,105 @@
 [id $= "format-help"] {
   display: none !important;
 }
+
+// Will Voyages table (field--field-will-voyages.html.twig), on /audit-wills'
+// own Will Voyages column. Same stacked layout as the front-end theme's
+// .eiw-voyages (eastindiawills_unb_lib_ca/src/scss/_wills.scss) - voyage
+// name, then "Ship · Role" beneath - recreated here with this theme's own
+// (Claro) colours instead of the front-end theme's Bootstrap variables,
+// which this theme doesn't import. Keep the two in sync by hand: there's
+// no shared partial between the two themes to do it automatically.
+.eiw-voyages {
+  width: 100%;
+  margin: 0;
+  font-size: .875rem;
+
+  // Column heads: kept for screen readers, hidden from view (every row is
+  // self-labelled via the data-label values below).
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  tbody {
+    display: flex;
+    flex-direction: column;
+    gap: .875rem;
+  }
+
+  tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .125rem 1rem;
+  }
+
+  td {
+    display: block;
+    padding: 0;
+    border: 0;
+    line-height: 1.35;
+
+    &.is-empty {
+      display: none;
+    }
+
+    .field,
+    .field__item {
+      display: inline;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-size: inherit;
+    }
+  }
+
+  .eiw-voyages__voyage {
+    flex-basis: 100%;
+    color: #222330;
+  }
+
+  .eiw-voyages__ship,
+  .eiw-voyages__role {
+    font-size: .8125rem;
+
+    &::before {
+      content: attr(data-label);
+      margin-right: .375rem;
+      font-size: .6875rem;
+      font-weight: 600;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+      color: #71747c;
+    }
+  }
+
+  td.eiw-voyages__role {
+    color: #4f5255;
+  }
+
+  // Ship names in italics, the usual convention.
+  .eiw-voyages__ship a,
+  .eiw-voyages__ship .field__item {
+    font-style: italic;
+  }
+
+  .eiw-voyages__none {
+    color: #b6b8bd;
+    font-weight: normal;
+  }
+
+  // Columns that are empty for every voyage are dropped.
+  &.eiw-voyages--no-voyage .eiw-voyages__voyage,
+  &.eiw-voyages--no-ship .eiw-voyages__ship,
+  &.eiw-voyages--no-role .eiw-voyages__role {
+    display: none;
+  }
+}

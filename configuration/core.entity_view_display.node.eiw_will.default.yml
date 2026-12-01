@@ -168,7 +168,7 @@ content:
     region: content
   field_will_voyages:
     type: entity_reference_entity_view
-    label: above
+    label: hidden
     settings:
       view_mode: table_row
       link: true
