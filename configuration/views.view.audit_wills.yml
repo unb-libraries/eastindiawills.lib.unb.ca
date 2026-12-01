@@ -3,6 +3,7 @@ langcode: en
 status: true
 dependencies:
   config:
+    - core.entity_view_mode.paragraph.table_row
     - field.storage.node.field_date_of_probate
     - field.storage.node.field_date_of_will
     - field.storage.node.field_document_images
@@ -502,7 +503,7 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: field
-          label: 'Will Voyages'
+          label: 'Voyages, Ships and Roles'
           exclude: false
           alter:
             alter_text: false
@@ -546,7 +547,7 @@ display:
           click_sort_column: target_id
           type: entity_reference_entity_view
           settings:
-            view_mode: default
+            view_mode: table_row
           group_column: target_id
           group_columns: {  }
           group_rows: true
@@ -556,7 +557,7 @@ display:
           delta_first_last: false
           multi_type: separator
           separator: ''
-          field_api_classes: false
+          field_api_classes: true
       pager:
         type: full
         options:

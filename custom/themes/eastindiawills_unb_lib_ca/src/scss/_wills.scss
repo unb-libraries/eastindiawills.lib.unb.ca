@@ -404,17 +404,14 @@
   }
 }
 
-// Will voyages table (field--field-will-voyages.html.twig), on both the
-// will page and inside the /wills "Will Voyages" results column.
-//
-// Wide: a quiet table - small uppercase column heads like the site's field
-// labels over a single hairline, with voyages separated by spacing rather
-// than rules. Narrow (the /wills column, phones): each voyage stacks into
-// a short entry - voyage name, then "Ship · Role" beneath - see
-// eiw-voyages-stacked.
-
-// Stacked layout. Empty values are dropped (there's no column to keep
-// aligned), and a voyage with no name lets its ship lead the entry.
+// Will voyages table (field--field-will-voyages.html.twig): the same
+// stacked look everywhere it's embedded - the will page, and the /wills
+// "Voyages, Ships and Roles" results column. Each voyage stacks into a
+// short entry: voyage name, then "Ship · Role" beneath - see
+// eiw-voyages-stacked. Column headers are hidden (visually-hidden, not
+// removed - a screen reader still gets them); empty values are dropped
+// (there's no column to keep aligned), and a voyage with no name lets its
+// ship lead the entry.
 @mixin eiw-voyages-stacked {
   thead {
     @include visually-hidden;
@@ -504,23 +501,6 @@
     }
   }
 
-  thead th {
-    padding-top: 0;
-    padding-bottom: .375rem;
-    font-family: $eiw-font-sans;
-    font-size: .9375rem * $eiw-type-scale;
-    font-weight: 600;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: $gray-600;
-    border-bottom: 1px solid $gray-100;
-  }
-
-  tbody tr:first-child td {
-    padding-top: .5rem;
-  }
-
   // Each cell holds a label-hidden field wrapper; keep it inline-tight.
   .field,
   .field__item {
@@ -531,7 +511,6 @@
   }
 
   td.eiw-voyages__voyage {
-    font-weight: 500;
     color: $eiw-ink;
   }
 
@@ -562,14 +541,14 @@
     margin-top: .5rem;
   }
 
-  @include media-breakpoint-down(sm) {
-    @include eiw-voyages-stacked;
-  }
+  @include eiw-voyages-stacked;
 }
 
 // Inside a /wills or /audit-wills result row the voyages table sits in a
-// narrow table cell, so it always uses the stacked layout, and the
-// list/field wrappers the indexed markup arrives in lose their spacing.
+// narrow table cell, and the list/field wrappers the indexed markup
+// arrives in lose their spacing. The stacked layout itself is .eiw-voyages's
+// own default now (see above) - this only needs to win the specificity
+// fight against the results table's own .views-table th/td rules.
 #block-eastindiawills-unb-lib-ca-content .view-id-wills .views-field-index-will-voyages,
 #block-eastindiawills-unb-lib-ca-content .view-id-audit_wills .views-field-field-will-voyages {
   .item-list ul,
@@ -587,11 +566,7 @@
     background: none;
   }
 
-  // Repeated at this specificity so the results table's own .views-table
-  // th/td rules don't restyle the nested table.
   .eiw-voyages {
-    @include eiw-voyages-stacked;
-
     // Several stacked voyages in one row need clearer separation here
     // than on the will page.
     tbody {
