@@ -313,7 +313,7 @@
 // transcription, etc - same table and pager look, no search box of its own
 // to style (it has no exposed filters).
 .view-id-wills.view-display-id-page_1,
-.view-id-audit-wills.view-display-id-page_1 {
+.view-id-audit_wills.view-display-id-page_1 {
   .views-exposed-form {
     @include eiw-search-form;
   }
@@ -557,7 +557,7 @@
 // narrow table cell, so it always uses the stacked layout, and the
 // list/field wrappers the indexed markup arrives in lose their spacing.
 #block-eastindiawills-unb-lib-ca-content .view-id-wills .views-field-index-will-voyages,
-#block-eastindiawills-unb-lib-ca-content .view-id-audit-wills .views-field-field-will-voyages {
+#block-eastindiawills-unb-lib-ca-content .view-id-audit_wills .views-field-field-will-voyages {
   .item-list ul,
   .list-group,
   .field--name-field-will-voyages {
