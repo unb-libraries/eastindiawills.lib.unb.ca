@@ -308,8 +308,12 @@
   }
 }
 
-// Results.
-.view-id-wills.view-display-id-page_1 {
+// Results. Shared with /audit-wills (views.view.audit_wills.yml), the plain
+// table auditors use to check which wills are missing images, a
+// transcription, etc - same table and pager look, no search box of its own
+// to style (it has no exposed filters).
+.view-id-wills.view-display-id-page_1,
+.view-id-audit-wills.view-display-id-page_1 {
   .views-exposed-form {
     @include eiw-search-form;
   }
@@ -549,10 +553,11 @@
   }
 }
 
-// Inside a /wills result row the voyages table sits in a narrow table cell,
-// so it always uses the stacked layout, and the list/field wrappers the
-// indexed markup arrives in lose their spacing.
-#block-eastindiawills-unb-lib-ca-content .view-id-wills .views-field-index-will-voyages {
+// Inside a /wills or /audit-wills result row the voyages table sits in a
+// narrow table cell, so it always uses the stacked layout, and the
+// list/field wrappers the indexed markup arrives in lose their spacing.
+#block-eastindiawills-unb-lib-ca-content .view-id-wills .views-field-index-will-voyages,
+#block-eastindiawills-unb-lib-ca-content .view-id-audit-wills .views-field-field-will-voyages {
   .item-list ul,
   .list-group,
   .field--name-field-will-voyages {
