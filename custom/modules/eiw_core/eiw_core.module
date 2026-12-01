@@ -438,6 +438,11 @@ function eiw_core_user_login_form_submit(array &$form, \Drupal\Core\Form\FormSta
  * project has this exception.
  */
 function eiw_core_custom_theme(): ?string {
+  // @todo Temporary diagnostic logging - remove once the theme switch is
+  // confirmed working; see WILLS-9.
+  \Drupal::logger('eiw_core')->notice('eiw_core_custom_theme() saw route: @route', [
+    '@route' => \Drupal::routeMatch()->getRouteName() ?? '(none)',
+  ]);
   if (\Drupal::routeMatch()->getRouteName() === 'view.audit_wills.page_1') {
     return 'eiw_admin_theme';
   }
