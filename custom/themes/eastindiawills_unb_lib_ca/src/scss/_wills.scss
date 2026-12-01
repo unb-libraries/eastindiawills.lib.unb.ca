@@ -175,6 +175,9 @@
     text-transform: uppercase;
     letter-spacing: .03em;
     border-bottom: 2px solid $eiw-ink;
+    // Keeps the sort widget below from ever wrapping onto its own line,
+    // away from the column title it belongs to.
+    white-space: nowrap;
 
     a {
       color: $eiw-ink;
@@ -183,6 +186,17 @@
       &:hover {
         color: $eiw-red;
       }
+    }
+
+    // The sort arrow a sortable column's title link gets (added by Views,
+    // not this theme) - same white-on-white problem as the title link
+    // itself, and the same fix: it's a sibling of the link, not inside it,
+    // so the th a rule above doesn't reach it.
+    .tablesort {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: .25em;
+      color: $eiw-ink;
     }
   }
 
