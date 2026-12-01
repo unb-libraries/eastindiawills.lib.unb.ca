@@ -431,6 +431,20 @@ function eiw_core_user_login_form_submit(array &$form, \Drupal\Core\Form\FormSta
 }
 
 /**
+ * Implements hook_custom_theme().
+ *
+ * /audit-wills is an editor tool, not a public page - the admin theme reads
+ * better there than the site's own front-end theme. No other page in this
+ * project has this exception.
+ */
+function eiw_core_custom_theme(): ?string {
+  if (\Drupal::routeMatch()->getRouteName() === 'view.audit_wills.page_1') {
+    return 'eiw_admin_theme';
+  }
+  return NULL;
+}
+
+/**
  * Implements hook_theme().
  */
 function eiw_core_theme(): array {
