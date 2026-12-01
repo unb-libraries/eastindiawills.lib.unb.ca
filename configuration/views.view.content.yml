@@ -2,7 +2,11 @@ uuid: 82660d3e-c0ca-4d3d-9757-346f4ebfeed3
 langcode: en
 status: true
 dependencies:
+  config:
+    - field.storage.node.field_date_of_will
+    - field.storage.node.field_year_only_will
   module:
+    - datetime
     - node
     - user
 _core:
@@ -23,6 +27,71 @@ display:
     display_options:
       title: Content
       fields:
+        field_date_of_will:
+          id: field_date_of_will
+          table: node__field_date_of_will
+          field: field_date_of_will
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: field_date_of_will
+          plugin_id: field
+          label: 'Date of Will'
+          exclude: true
+          alter:
+            alter_text: false
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: datetime_plain
+          settings: {  }
+          group_column: value
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
+        field_year_only_will:
+          id: field_year_only_will
+          table: node__field_year_only_will
+          field: field_year_only_will
+          relationship: none
+          group_type: group
+          admin_label: ''
+          entity_type: node
+          entity_field: field_year_only_will
+          plugin_id: field
+          label: 'Year Only'
+          exclude: true
+          alter:
+            alter_text: false
+          element_default_classes: true
+          empty: ''
+          hide_empty: false
+          empty_zero: false
+          hide_alter_empty: true
+          click_sort_column: value
+          type: boolean
+          settings:
+            format: custom
+            format_custom_true: '1'
+            format_custom_false: ''
+          group_column: value
+          group_rows: true
+          delta_limit: 0
+          delta_offset: 0
+          delta_reversed: false
+          delta_first_last: false
+          multi_type: separator
+          separator: ', '
+          field_api_classes: false
         title:
           id: title
           table: node_field_data
@@ -33,7 +102,8 @@ display:
           label: Title
           exclude: false
           alter:
-            alter_text: false
+            alter_text: true
+            text: '{{ title }}{% if field_date_of_will %} ({% if field_year_only_will %}{{ field_date_of_will|slice(0, 4) }}{% else %}{{ field_date_of_will }}{% endif %}){% endif %}'
           element_class: ''
           element_default_classes: true
           empty: ''
