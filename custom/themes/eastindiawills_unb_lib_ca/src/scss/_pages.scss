@@ -80,6 +80,10 @@
 }
 
 .eiw-keywords {
+  // Half the space above that the Voyages and Ships lists get: the pager
+  // leads, so it sits closer to the preamble.
+  margin-top: 1rem;
+  padding-top: .75rem;
   margin-bottom: 2rem;
 
   &__list {
@@ -108,7 +112,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(2.25rem, 1fr));
       gap: .25rem 0;
-      margin: 0 0 1.25rem;
+      margin: 0 0 2.25rem;
     }
 
     .page-item {
