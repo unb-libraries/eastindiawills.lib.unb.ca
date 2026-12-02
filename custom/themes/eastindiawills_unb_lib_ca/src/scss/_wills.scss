@@ -165,7 +165,16 @@
   // + box-shadow mechanism - that box-shadow is what left a hairline
   // seam of the page's white background between columns in the hovered
   // row (a known rendering quirk of Bootstrap 5's table colour variables).
-  tbody tr:hover > * {
+  // Painted on the row, with every cell (and the nested voyages table's
+  // cells) transparent, so it's one continuous band: shading each cell
+  // separately still left hairline seams between them at fractional
+  // column widths.
+  &,
+  .table {
+    --bs-table-bg: transparent;
+  }
+
+  tbody tr:hover {
     background-color: mix($white, $gray-100, 50%);
   }
 
