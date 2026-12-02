@@ -53,7 +53,7 @@
 //
 // "Keywords" (eiw-keywords.html.twig) has the same look, but is one list,
 // flowing down three columns (top to bottom, then the next column) so it
-// still reads alphabetically, under an A-Z pager.
+// still reads alphabetically.
 %eiw-list-title {
   font-family: $eiw-font-sans;
   font-size: .9375rem * $eiw-type-scale;
@@ -80,10 +80,6 @@
 }
 
 .eiw-keywords {
-  // Half the space above that the Voyages and Ships lists get: the pager
-  // leads, so it sits closer to the preamble.
-  margin-top: 1rem;
-  padding-top: .75rem;
   margin-bottom: 2rem;
 
   &__list {
@@ -98,29 +94,6 @@
 
     @include media-breakpoint-up(md) {
       columns: 3;
-    }
-  }
-
-  // The A-Z pager, in the /wills pager's look (eiw-pager in _wills.scss):
-  // spread across the full width in equal cells, so the letters are evenly
-  // spaced; narrower screens wrap them into even rows. Each link stays its
-  // own width, centred in its cell, so the underline fits the letter.
-  &__pager {
-    @include eiw-pager;
-
-    .pagination {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(2.25rem, 1fr));
-      gap: .25rem 0;
-      margin: 0 0 2.25rem;
-    }
-
-    .page-item {
-      text-align: center;
-    }
-
-    .page-link {
-      display: inline-block;
     }
   }
 

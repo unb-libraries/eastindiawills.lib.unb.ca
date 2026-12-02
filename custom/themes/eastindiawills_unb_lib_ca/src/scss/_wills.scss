@@ -350,8 +350,7 @@
 }
 
 // Pager: flat text links underlined like the main nav, not boxed buttons.
-// The /wills results pager, and the Keywords page's letter pager
-// (.eiw-keywords__pager in _pages.scss).
+// The /wills and /audit-wills results pager.
 @mixin eiw-pager {
   .pagination {
     justify-content: center;
@@ -403,12 +402,6 @@
 
     &.active .page-link::after {
       transform: scaleX(1);
-    }
-
-    // A page there's nothing on (the keywords pager's empty letters).
-    &.disabled .page-link {
-      color: $gray-300;
-      background: none;
     }
   }
 }

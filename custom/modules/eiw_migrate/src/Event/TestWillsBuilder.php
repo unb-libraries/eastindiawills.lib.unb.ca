@@ -15,10 +15,11 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
  * Builds the related records of the test wills (eiw_9_test_wills).
  *
  * Each test will row lists its voyages (voyage title, ship title, role
- * name) and a PDF from data/pdf. Before the row is imported, this creates
- * its "Will voyage" paragraphs, referencing voyages, ships and roles that
- * already exist (none are created; a name that isn't found is left out),
- * and saves its PDF as a file, so the migration can reference both.
+ * name) and a PDF, by the file name of one of the imported wills' PDFs.
+ * Before the row is imported, this creates its "Will voyage" paragraphs,
+ * referencing voyages, ships and roles that already exist (none are
+ * created; a name that isn't found is left out), and saves a copy of its
+ * PDF as a file, so the migration can reference both.
  */
 class TestWillsBuilder implements EventSubscriberInterface {
 
@@ -88,17 +89,33 @@ class TestWillsBuilder implements EventSubscriberInterface {
   }
 
   /**
-   * Saves the row's PDF from data/pdf as a permanent file.
+   * Saves a copy of the row's PDF as a permanent file.
+   *
+   * The PDF is one of the imported wills', taken from the site's files
+   * (public://, where the wills' import put them) or, failing that, from
+   * data/pdf (the import's source; kept out of the repository, so only
+   * present where the import was run from a local copy).
+   *
+   * A copy, not the will's own file: saving a will renames its PDF after
+   * the testator (eiw_core_node_presave()), so a test will sharing a
+   * real will's file would rename it.
    *
    * @return int|null
-   *   The file ID, or NULL if the row has none or it couldn't be saved.
+   *   The file ID, or NULL if the row has none or it isn't found.
    */
   protected function document(Row $row): ?int {
     $name = basename((string) $row->getSourceProperty('pdf'));
-    $path = $this->moduleList->getPath('eiw_migrate') . "/data/pdf/$name";
-    if (!$name || !is_file($path)) {
+    if (!$name) {
       return NULL;
     }
+    $candidates = array_filter([
+      "public://$name",
+      $this->moduleList->getPath('eiw_migrate') . "/data/pdf/$name",
+    ], 'is_file');
+    if (!$candidates) {
+      return NULL;
+    }
+    $path = reset($candidates);
     $directory = 'public://eiw_test_wills';
     $this->fileSystem->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY);
     $file = $this->fileRepository->writeData(file_get_contents($path), "$directory/$name", FileExists::Replace);

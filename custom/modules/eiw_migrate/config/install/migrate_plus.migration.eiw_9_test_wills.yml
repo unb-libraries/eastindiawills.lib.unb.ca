@@ -10,6 +10,8 @@
 # Voyages, ships and roles are looked up by name among existing records
 # (src/Event/TestWillsBuilder.php), so import the voyages first; one that
 # isn't found is left out. Keywords are created if they don't exist.
+# Each "pdf" is the file name of an imported will's PDF (public://, or
+# data/pdf locally); the test will gets its own copy of it.
 id: eiw_9_test_wills
 label: Test wills with complete data
 
@@ -149,7 +151,7 @@ source:
       source_type: Original
       reference: 'MS 9052/4'
       keywords: 'Children, Cloves, Wages, Charity'
-      pdf: 36dfb009a3b04c105a3c8eb43cb9e4e8.pdf
+      pdf: 1bd6aa8e805abdcf11f00f61fcf6bb81.pdf
       voyages:
         - voyage: '1610 Sixth Separate Voyage (Henry Middleton)'
           ship: Peppercorn
