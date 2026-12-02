@@ -246,7 +246,7 @@ display:
           group_type: group
           admin_label: ''
           plugin_id: search_api_text
-          label: 'Voyages, Ships and Roles'
+          label: 'Voyages, Ships, and Roles'
           exclude: false
           alter:
             alter_text: false
