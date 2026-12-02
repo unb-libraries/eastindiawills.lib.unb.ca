@@ -143,6 +143,9 @@
 }
 
 .eiw-voyages-ships {
+  // Space between the two lists, so each one's row hover reads as its own.
+  --bs-gutter-x: 1rem;
+
   &__list {
     margin-bottom: 2rem;
 

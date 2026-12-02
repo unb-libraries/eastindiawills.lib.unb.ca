@@ -183,6 +183,15 @@
     background: transparent;
   }
 
+  // It also boxes every cell in a white border (css/components/table.css),
+  // invisible on white but showing as seams through the row hover; only
+  // the rows' bottom hairlines are meant to show.
+  th,
+  td {
+    border-top-width: 0;
+    border-inline-width: 0;
+  }
+
   tbody tr:hover {
     background-color: mix($white, $gray-100, 50%);
   }
