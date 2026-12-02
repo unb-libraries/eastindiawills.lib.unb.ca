@@ -586,6 +586,13 @@
     background: none;
   }
 
+  // /audit-wills renders the field through its template ("Use field
+  // template"), whose label Views leaves showing; the column heading
+  // already names it.
+  .field--name-field-will-voyages > .field__label {
+    display: none;
+  }
+
   // Repeated at this specificity so the results table's own .views-table
   // th/td rules don't restyle the nested table.
   .eiw-voyages {
