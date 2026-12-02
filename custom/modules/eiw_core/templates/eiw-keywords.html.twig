@@ -8,7 +8,9 @@
  * sharing the Voyages and Ships page's list look).
  *
  * Available variables:
- * - items: Links, one per keyword, to the /wills results filtered by it.
+ * - items: One per keyword that tags at least one will, each with a link
+ *   (to the /wills results filtered by it) and a count (of the wills it
+ *   tags).
  */
 #}
 <section class="eiw-keywords">
@@ -16,7 +18,7 @@
   {% if items %}
     <ul class="eiw-keywords__list">
       {% for item in items %}
-        <li>{{ item }}</li>
+        <li>{{ item.link }} <span class="eiw-keywords__item-count">({{ item.count }})</span></li>
       {% endfor %}
     </ul>
   {% else %}

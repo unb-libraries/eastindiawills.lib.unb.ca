@@ -705,11 +705,32 @@ function eiw_core_voyages_ships_lists(array &$build): void {
  * Adds the list of keywords to the "Keywords" page.
  *
  * Each keyword links to the /wills results filtered by it, as keywords do
- * on a will's page (eiw_core_preprocess_node()). The query's access check
- * leaves out unpublished keywords for viewers who can't see them.
+ * on a will's page (eiw_core_preprocess_node()), with the number of wills
+ * tagged with it, like the /wills keyword facet. Keywords no will is
+ * tagged with are left out (their link would find nothing).
+ *
+ * Both queries check access, so unpublished keywords and wills only count
+ * for viewers who can see them. The counts come from the database, not the
+ * search index, so they can briefly differ from the facet's until the
+ * index catches up with an edit.
  */
 function eiw_core_keywords_list(array &$build): void {
-  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $entity_type_manager = \Drupal::entityTypeManager();
+
+  // Wills per keyword ID. Wills with no keywords come back as one row with
+  // an empty ID, which matches no keyword.
+  $counts = array_column(
+    $entity_type_manager->getStorage('node')->getAggregateQuery()
+      ->accessCheck(TRUE)
+      ->condition('type', 'eiw_will')
+      ->groupBy('field_keywords')
+      ->aggregate('nid', 'COUNT')
+      ->execute(),
+    'nid_count',
+    'field_keywords_target_id',
+  );
+
+  $storage = $entity_type_manager->getStorage('taxonomy_term');
   $ids = $storage->getQuery()
     ->accessCheck(TRUE)
     ->condition('vid', 'eiw_keywords')
@@ -717,17 +738,23 @@ function eiw_core_keywords_list(array &$build): void {
     ->execute();
   $items = [];
   foreach ($storage->loadMultiple($ids) as $term) {
+    if (empty($counts[$term->id()])) {
+      continue;
+    }
     $url = Url::fromRoute('view.wills.page_1', [], [
       'query' => ['f' => ['will_keyword_names_facet:' . $term->getName()]],
     ]);
-    $items[] = Link::fromTextAndUrl($term->getName(), $url)->toRenderable();
+    $items[] = [
+      'link' => Link::fromTextAndUrl($term->getName(), $url)->toRenderable(),
+      'count' => (int) $counts[$term->id()],
+    ];
   }
   $build['eiw_keywords'] = [
     '#theme' => 'eiw_keywords',
     '#items' => $items,
     '#weight' => 50,
     '#cache' => [
-      'tags' => ['taxonomy_term_list'],
+      'tags' => ['taxonomy_term_list', 'node_list'],
       'contexts' => ['user.permissions'],
     ],
   ];

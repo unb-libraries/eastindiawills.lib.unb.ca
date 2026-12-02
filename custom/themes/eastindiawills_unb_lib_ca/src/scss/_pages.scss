@@ -101,7 +101,9 @@
     @extend %eiw-list-title;
   }
 
-  &__count {
+  // Each keyword's count of wills, like a facet count.
+  &__count,
+  &__item-count {
     @extend %eiw-list-count;
   }
 
