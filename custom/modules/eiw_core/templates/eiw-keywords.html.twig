@@ -16,10 +16,6 @@
  */
 #}
 <section class="eiw-keywords">
-  <h2 class="eiw-keywords__title">
-    {{ letter ? 'Keywords: @letter'|t({'@letter': letter}) : 'Keywords'|t }}
-    <span class="eiw-keywords__count">({{ items|length }})</span>
-  </h2>
   <nav class="eiw-keywords__pager" aria-label="{{ 'Keywords by first letter'|t }}">
     <ul class="pagination">
       {% for item in letters %}
@@ -33,6 +29,10 @@
       {% endfor %}
     </ul>
   </nav>
+  <h2 class="eiw-keywords__title">
+    {{ letter ? 'Keywords: @letter'|t({'@letter': letter}) : 'Keywords'|t }}
+    <span class="eiw-keywords__count">({{ items|length }})</span>
+  </h2>
   {% if items %}
     <ul class="eiw-keywords__list">
       {% for item in items %}

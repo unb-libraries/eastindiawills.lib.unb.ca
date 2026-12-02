@@ -98,14 +98,25 @@
   }
 
   // The A-Z pager, in the /wills pager's look (eiw-pager in _wills.scss):
-  // left-aligned over the list and tighter, since it's 27 short links.
+  // spread across the full width in equal cells, so the letters are evenly
+  // spaced; narrower screens wrap them into even rows. Each link stays its
+  // own width, centred in its cell, so the underline fits the letter.
   &__pager {
     @include eiw-pager;
 
     .pagination {
-      justify-content: flex-start;
-      gap: .25rem 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(2.25rem, 1fr));
+      gap: .25rem 0;
       margin: 0 0 1.25rem;
+    }
+
+    .page-item {
+      text-align: center;
+    }
+
+    .page-link {
+      display: inline-block;
     }
   }
 
