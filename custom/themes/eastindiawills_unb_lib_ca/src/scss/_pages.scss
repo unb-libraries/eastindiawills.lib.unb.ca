@@ -52,8 +52,8 @@
 // a pairing.
 //
 // "Keywords" (eiw-keywords.html.twig) has the same look, but is one list,
-// flowing down two columns (top to bottom, then the next column) so it
-// still reads alphabetically.
+// flowing down three columns (top to bottom, then the next column) so it
+// still reads alphabetically, under an A-Z pager.
 %eiw-list-title {
   font-family: $eiw-font-sans;
   font-size: .9375rem * $eiw-type-scale;
@@ -82,14 +82,30 @@
 .eiw-keywords {
   margin-bottom: 2rem;
 
-  ul {
+  &__list {
     margin: 0;
     padding: 0;
     list-style: none;
 
-    @include media-breakpoint-up(md) {
+    @include media-breakpoint-up(sm) {
       columns: 2;
-      column-gap: 0;
+      column-gap: 1.5rem;
+    }
+
+    @include media-breakpoint-up(md) {
+      columns: 3;
+    }
+  }
+
+  // The A-Z pager, in the /wills pager's look (eiw-pager in _wills.scss):
+  // left-aligned over the list and tighter, since it's 27 short links.
+  &__pager {
+    @include eiw-pager;
+
+    .pagination {
+      justify-content: flex-start;
+      gap: .25rem 1rem;
+      margin: 0 0 1.25rem;
     }
   }
 
@@ -101,7 +117,7 @@
     @extend %eiw-list-count;
   }
 
-  li {
+  &__list li {
     padding: .375rem 0;
     break-inside: avoid;
 

@@ -468,6 +468,8 @@ function eiw_core_theme(): array {
     'eiw_keywords' => [
       'variables' => [
         'items' => [],
+        'letters' => [],
+        'letter' => NULL,
       ],
     ],
   ];
@@ -702,11 +704,17 @@ function eiw_core_voyages_ships_lists(array &$build): void {
 }
 
 /**
- * Adds the list of keywords to the "Keywords" page.
+ * Adds the list of keywords to the "Keywords" page, with an A-Z pager.
  *
  * Each keyword links to the /wills results filtered by it, as keywords do
  * on a will's page (eiw_core_preprocess_node()). The query's access check
  * leaves out unpublished keywords for viewers who can't see them.
+ *
+ * The pager narrows the list to the keywords starting with a letter, given
+ * as ?letter=X (an unknown or empty letter shows them all). Every letter
+ * from A to Z is shown, those without keywords greyed out, so the pager
+ * doesn't shift between visits; keywords starting with anything else
+ * (digits, punctuation) are grouped under "#".
  */
 function eiw_core_keywords_list(array &$build): void {
   $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
@@ -715,20 +723,50 @@ function eiw_core_keywords_list(array &$build): void {
     ->condition('vid', 'eiw_keywords')
     ->sort('name')
     ->execute();
-  $items = [];
+
+  // Each keyword's link, grouped by its first letter (accents folded, so
+  // "Écu" files under E).
+  $all = $groups = [];
+  $transliteration = \Drupal::transliteration();
   foreach ($storage->loadMultiple($ids) as $term) {
+    $name = $term->getName();
+    $initial = strtoupper($transliteration->transliterate(mb_substr($name, 0, 1), 'en', '#'));
+    $initial = preg_match('/^[A-Z]$/', $initial) ? $initial : '#';
     $url = Url::fromRoute('view.wills.page_1', [], [
-      'query' => ['f' => ['will_keyword_names_facet:' . $term->getName()]],
+      'query' => ['f' => ['will_keyword_names_facet:' . $name]],
     ]);
-    $items[] = Link::fromTextAndUrl($term->getName(), $url)->toRenderable();
+    $all[] = $groups[$initial][] = Link::fromTextAndUrl($name, $url)->toRenderable();
   }
+
+  $requested = strtoupper((string) \Drupal::request()->query->get('letter', ''));
+  $current = isset($groups[$requested]) ? $requested : NULL;
+
+  $letters = [[
+    'label' => t('All'),
+    'url' => Url::fromRoute('<current>')->toString(),
+    'active' => $current === NULL,
+  ]];
+  $initials = range('A', 'Z');
+  if (isset($groups['#'])) {
+    $initials[] = '#';
+  }
+  foreach ($initials as $initial) {
+    $letters[] = [
+      'label' => $initial,
+      'url' => isset($groups[$initial]) ? Url::fromRoute('<current>', [], ['query' => ['letter' => $initial]])->toString() : NULL,
+      'active' => $initial === $current,
+    ];
+  }
+
   $build['eiw_keywords'] = [
     '#theme' => 'eiw_keywords',
-    '#items' => $items,
+    '#items' => $current === NULL ? $all : $groups[$current],
+    '#letters' => $letters,
+    '#letter' => $current,
     '#weight' => 50,
     '#cache' => [
       'tags' => ['taxonomy_term_list'],
-      'contexts' => ['user.permissions'],
+      'contexts' => ['user.permissions', 'url.query_args:letter'],
     ],
   ];
 }

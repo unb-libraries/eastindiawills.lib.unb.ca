@@ -174,6 +174,15 @@
     --bs-table-bg: transparent;
   }
 
+  // The base theme's own stylesheet greys every row (and odd rows, the
+  // sorted column and the header cells further still); the white cells
+  // used to hide that, the transparent ones don't.
+  tr,
+  th,
+  td {
+    background: transparent;
+  }
+
   tbody tr:hover {
     background-color: mix($white, $gray-100, 50%);
   }
@@ -331,34 +340,10 @@
   }
 }
 
-// Results. Shared with /audit-wills (views.view.audit_wills.yml), the plain
-// table auditors use to check which wills are missing images, a
-// transcription, etc - same table and pager look, no search box of its own
-// to style (it has no exposed filters).
-.view-id-wills.view-display-id-page_1,
-.view-id-audit_wills.view-display-id-page_1 {
-  .views-exposed-form {
-    @include eiw-search-form;
-  }
-
-  .view-header {
-    margin-bottom: 1rem;
-  }
-
-  .views-table {
-    @include eiw-results-table;
-  }
-
-  .view-content {
-    margin-bottom: 1.5rem;
-  }
-
-  // The result summary repeats below the table (see .eiw-view-count).
-  .view-footer {
-    margin-bottom: 1.5rem;
-  }
-
-  // Pager: flat text links underlined like the main nav, not boxed buttons.
+// Pager: flat text links underlined like the main nav, not boxed buttons.
+// The /wills results pager, and the Keywords page's letter pager
+// (.eiw-keywords__pager in _pages.scss).
+@mixin eiw-pager {
   .pagination {
     justify-content: center;
     flex-wrap: wrap;
@@ -410,7 +395,43 @@
     &.active .page-link::after {
       transform: scaleX(1);
     }
+
+    // A page there's nothing on (the keywords pager's empty letters).
+    &.disabled .page-link {
+      color: $gray-300;
+      background: none;
+    }
   }
+}
+
+// Results. Shared with /audit-wills (views.view.audit_wills.yml), the plain
+// table auditors use to check which wills are missing images, a
+// transcription, etc - same table and pager look, no search box of its own
+// to style (it has no exposed filters).
+.view-id-wills.view-display-id-page_1,
+.view-id-audit_wills.view-display-id-page_1 {
+  .views-exposed-form {
+    @include eiw-search-form;
+  }
+
+  .view-header {
+    margin-bottom: 1rem;
+  }
+
+  .views-table {
+    @include eiw-results-table;
+  }
+
+  .view-content {
+    margin-bottom: 1.5rem;
+  }
+
+  // The result summary repeats below the table (see .eiw-view-count).
+  .view-footer {
+    margin-bottom: 1.5rem;
+  }
+
+  @include eiw-pager;
 }
 
 // Will voyages table (field--field-will-voyages.html.twig), on both the

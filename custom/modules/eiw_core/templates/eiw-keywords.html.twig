@@ -1,20 +1,40 @@
 {#
 /**
  * @file
- * The keywords list on the "Keywords" page: one alphabetical list, flowing
- * down two columns on wider screens.
+ * The keywords list on the "Keywords" page: an A-Z pager over one
+ * alphabetical list, flowing down three columns on wider screens.
  *
  * Built by eiw_core_keywords_list(); styled in the theme (.eiw-keywords,
- * sharing the Voyages and Ships page's list look).
+ * sharing the Voyages and Ships page's list look and the /wills pager's).
  *
  * Available variables:
- * - items: Links, one per keyword, to the /wills results filtered by it.
+ * - items: Links, one per keyword shown, to the /wills results filtered by
+ *   it.
+ * - letters: The pager: "All", then each letter, each with a label, a url
+ *   (empty for a letter no keyword starts with) and whether it's active.
+ * - letter: The letter the list is narrowed to, or empty for all of them.
  */
 #}
 <section class="eiw-keywords">
-  <h2 class="eiw-keywords__title">{{ 'Keywords'|t }} <span class="eiw-keywords__count">({{ items|length }})</span></h2>
+  <h2 class="eiw-keywords__title">
+    {{ letter ? 'Keywords: @letter'|t({'@letter': letter}) : 'Keywords'|t }}
+    <span class="eiw-keywords__count">({{ items|length }})</span>
+  </h2>
+  <nav class="eiw-keywords__pager" aria-label="{{ 'Keywords by first letter'|t }}">
+    <ul class="pagination">
+      {% for item in letters %}
+        <li class="page-item{{ item.active ? ' active' }}{{ not item.url ? ' disabled' }}">
+          {% if item.url %}
+            <a class="page-link" href="{{ item.url }}"{{ item.active ? ' aria-current="page"' }}>{{ item.label }}</a>
+          {% else %}
+            <span class="page-link">{{ item.label }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </nav>
   {% if items %}
-    <ul>
+    <ul class="eiw-keywords__list">
       {% for item in items %}
         <li>{{ item }}</li>
       {% endfor %}
