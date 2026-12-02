@@ -50,13 +50,68 @@
 // unrelated (a voyage and the ship at the same position have nothing to
 // do with each other), so highlighting both together would wrongly imply
 // a pairing.
-.eiw-voyages-ships {
+//
+// "Keywords" (eiw-keywords.html.twig) has the same look, but is one list,
+// flowing down two columns (top to bottom, then the next column) so it
+// still reads alphabetically.
+%eiw-list-title {
+  font-family: $eiw-font-sans;
+  font-size: .9375rem * $eiw-type-scale;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: $gray-700;
+  margin-bottom: .75rem;
+}
+
+// In the secondary blue, like the facet counts (.block-facets in _wills.scss).
+%eiw-list-count {
+  font-weight: normal;
+  color: $eiw-blue;
+}
+
+.eiw-voyages-ships,
+.eiw-keywords {
   margin-top: 2rem;
   padding-top: 1.5rem;
   border-top: 1px solid $gray-100;
   font-size: $font-size-sm;
   --bs-gutter-x: 0;
+}
 
+.eiw-keywords {
+  margin-bottom: 2rem;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include media-breakpoint-up(md) {
+      columns: 2;
+      column-gap: 0;
+    }
+  }
+
+  &__title {
+    @extend %eiw-list-title;
+  }
+
+  &__count {
+    @extend %eiw-list-count;
+  }
+
+  li {
+    padding: .375rem 0;
+    break-inside: avoid;
+
+    &:hover {
+      background: mix($white, $gray-100, 50%);
+    }
+  }
+}
+
+.eiw-voyages-ships {
   &__list {
     margin-bottom: 2rem;
 
@@ -78,18 +133,10 @@
   }
 
   &__title {
-    font-family: $eiw-font-sans;
-    font-size: .9375rem * $eiw-type-scale;
-    font-weight: 600;
-    letter-spacing: .03em;
-    text-transform: uppercase;
-    color: $gray-700;
-    margin-bottom: .75rem;
+    @extend %eiw-list-title;
   }
 
-  // In the secondary blue, like the facet counts (.block-facets in _wills.scss).
   &__count {
-    font-weight: normal;
-    color: $eiw-blue;
+    @extend %eiw-list-count;
   }
 }

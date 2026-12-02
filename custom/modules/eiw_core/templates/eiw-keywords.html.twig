@@ -1,0 +1,25 @@
+{#
+/**
+ * @file
+ * The keywords list on the "Keywords" page: one alphabetical list, flowing
+ * down two columns on wider screens.
+ *
+ * Built by eiw_core_keywords_list(); styled in the theme (.eiw-keywords,
+ * sharing the Voyages and Ships page's list look).
+ *
+ * Available variables:
+ * - items: Links, one per keyword, to the /wills results filtered by it.
+ */
+#}
+<section class="eiw-keywords">
+  <h2 class="eiw-keywords__title">{{ 'Keywords'|t }} <span class="eiw-keywords__count">({{ items|length }})</span></h2>
+  {% if items %}
+    <ul>
+      {% for item in items %}
+        <li>{{ item }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>{{ 'None yet.'|t }}</p>
+  {% endif %}
+</section>

@@ -12,6 +12,11 @@ eiw_core.voyages_ships:
   menu_name: main
   url: 'internal:/voyages-and-ships'
   weight: 20
+eiw_core.keywords:
+  title: 'Keywords'
+  menu_name: main
+  url: 'internal:/keywords'
+  weight: 25
 eiw_core.about:
   title: 'About the Project'
   menu_name: main

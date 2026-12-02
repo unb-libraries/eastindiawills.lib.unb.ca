@@ -27,6 +27,12 @@ const EIW_CORE_LANDING_PAGE_UUID = '23b3a912-5ff5-4695-b5af-a5dbd2edd519';
 const EIW_CORE_VOYAGES_SHIPS_PAGE_UUID = 'd91cd68f-1976-4dcf-a0d4-cc332f83f803';
 
 /**
+ * The "Keywords" page's fixed UUID: an editable preamble, followed by a list
+ * of the keywords (see eiw_core_node_view()).
+ */
+const EIW_CORE_KEYWORDS_PAGE_UUID = '3087f3b6-ad54-4bda-a3c9-27b0f0055fef';
+
+/**
  * The project introduction: the default text of the landing and About pages.
  */
 const EIW_CORE_INTRO_TEXT = '<p>This collection brings together nearly 1,500 wills belonging to men who sailed aboard the East India Company’s ships during its formative years (1600–1625). These were arduous, multi-year voyages, often marked by extraordinarily high mortality rates. Estimates suggest that as many as 60% of those who embarked on these early voyages did not survive the journey. While this human toll was devastating for the men involved and the families they left behind, the wills they created offer an exceptional and largely untapped resource for historical research.</p>'
@@ -50,6 +56,11 @@ const EIW_CORE_PAGES = [
     'title' => 'Voyages and Ships',
     'alias' => '/voyages-and-ships',
     'body' => '<p>This is placeholder text - replace it by editing this page.</p><p>The men whose wills are gathered here sailed on the East India Company\'s early voyages to the East Indies. This introduction will describe the voyages and ships these wills cover: which years and voyages are included, where the itineraries come from, and how ships are identified. Every voyage and ship with a record on this site is listed below.</p>',
+  ],
+  EIW_CORE_KEYWORDS_PAGE_UUID => [
+    'title' => 'Keywords',
+    'alias' => '/keywords',
+    'body' => '<p>This is placeholder text - replace it by editing this page.</p><p>Each will has been tagged with keywords describing what it mentions: goods, debts, family, religion, medical care and more. Every keyword is listed below; choose one to see the wills tagged with it.</p>',
   ],
   'ecee8c28-918f-4504-af33-3f8cbaebce02' => [
     'title' => 'About the Project',
@@ -454,6 +465,11 @@ function eiw_core_theme(): array {
         'lists' => [],
       ],
     ],
+    'eiw_keywords' => [
+      'variables' => [
+        'items' => [],
+      ],
+    ],
   ];
 }
 
@@ -490,6 +506,9 @@ function eiw_core_node_view(array &$build, \Drupal\Core\Entity\EntityInterface $
   }
   if ($node->uuid() === EIW_CORE_VOYAGES_SHIPS_PAGE_UUID && $view_mode === 'full') {
     eiw_core_voyages_ships_lists($build);
+  }
+  if ($node->uuid() === EIW_CORE_KEYWORDS_PAGE_UUID && $view_mode === 'full') {
+    eiw_core_keywords_list($build);
   }
   if (!$display->getComponent('eiw_voyage_map')) {
     return;
@@ -680,4 +699,36 @@ function eiw_core_voyages_ships_lists(array &$build): void {
     '#weight' => 50,
   ];
   $cacheability->applyTo($build['eiw_voyages_ships']);
+}
+
+/**
+ * Adds the list of keywords to the "Keywords" page.
+ *
+ * Each keyword links to the /wills results filtered by it, as keywords do
+ * on a will's page (eiw_core_preprocess_node()). The query's access check
+ * leaves out unpublished keywords for viewers who can't see them.
+ */
+function eiw_core_keywords_list(array &$build): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $ids = $storage->getQuery()
+    ->accessCheck(TRUE)
+    ->condition('vid', 'eiw_keywords')
+    ->sort('name')
+    ->execute();
+  $items = [];
+  foreach ($storage->loadMultiple($ids) as $term) {
+    $url = Url::fromRoute('view.wills.page_1', [], [
+      'query' => ['f' => ['will_keyword_names_facet:' . $term->getName()]],
+    ]);
+    $items[] = Link::fromTextAndUrl($term->getName(), $url)->toRenderable();
+  }
+  $build['eiw_keywords'] = [
+    '#theme' => 'eiw_keywords',
+    '#items' => $items,
+    '#weight' => 50,
+    '#cache' => [
+      'tags' => ['taxonomy_term_list'],
+      'contexts' => ['user.permissions'],
+    ],
+  ];
 }
