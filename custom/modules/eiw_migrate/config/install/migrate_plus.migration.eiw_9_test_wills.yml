@@ -4,6 +4,9 @@
 #
 # Every test will's surname contains "test" (Testwood, Tester, Testerton,
 # Testley), so searching /wills or the content list for "test" finds them.
+# Their additional names follow the imported wills' style: other spellings
+# of the same person's names in other documents ("Alternate Last Name:
+# Testar"), again all containing "test".
 #
 # Not part of the data import: run it by itself, and roll it back to remove
 # the test wills:
@@ -35,9 +38,8 @@ source:
       first_name: Richard
       last_name: Testwood
       additional_names:
-        - 'Executor: Margaret Testwood'
-        - 'Overseer: Thomas Wilkes'
-        - 'Witness: John Cole'
+        - 'Alternate Last Name: Testwoode/Testwod'
+        - 'Alternate First Name: Rychard'
       date_of_will: '1601-03-14'
       date_of_probate: '1604-07-02'
       year_only_will: 0
@@ -101,8 +103,8 @@ source:
       first_name: William
       last_name: Tester
       additional_names:
-        - 'Executor: Robert Tester'
-        - 'Witness: Henry Dale'
+        - 'Alternate Last Name: Testar'
+        - 'Alternate First Name: Willm'
       date_of_will: '1607-05-20'
       date_of_probate: '1610-11-08'
       year_only_will: 0
@@ -141,9 +143,8 @@ source:
       first_name: Edmund
       last_name: Testerton
       additional_names:
-        - 'Executrix: Joan Testerton'
-        - 'Witness: Nicholas Payne'
-        - 'Witness: Giles Barker'
+        - 'Alternate Last Name: Testerden/Testertone'
+        - 'Alternate First Name: Edmond'
       date_of_will: '1610-01-01'
       date_of_probate: '1613-01-01'
       year_only_will: 1
@@ -192,8 +193,9 @@ source:
       first_name: Christopher
       last_name: Testley
       additional_names:
-        - 'Executor: Anne Testley'
-        - 'Overseer: Captain Thomas Best'
+        - 'Alternate Last Name: Testlie'
+        - 'Alternate First Name: Christofer'
+        - 'Extra Name: Kit'
       date_of_will: '1612-02-09'
       date_of_probate: '1617-06-23'
       year_only_will: 0
