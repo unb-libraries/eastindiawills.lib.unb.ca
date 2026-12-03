@@ -2,6 +2,9 @@
 # summary, a transcription of two or three paragraphs (placeholder text),
 # health notes, voyages, the original document, keywords, and so on.
 #
+# Every test will's surname contains "test" (Testwood, Tester, Testerton,
+# Testley), so searching /wills or the content list for "test" finds them.
+#
 # Not part of the data import: run it by itself, and roll it back to remove
 # the test wills:
 #   drush mim eiw_9_test_wills
@@ -30,9 +33,9 @@ source:
     # Long transcription: shown collapsed, with "Show full transcription".
     - id: test-1
       first_name: Richard
-      last_name: Hale
+      last_name: Testwood
       additional_names:
-        - 'Executor: Margaret Hale'
+        - 'Executor: Margaret Testwood'
         - 'Overseer: Thomas Wilkes'
         - 'Witness: John Cole'
       date_of_will: '1601-03-14'
@@ -67,7 +70,7 @@ source:
         consectetur et. Etiam porta sem malesuada magna mollis euismod.
         Duis mollis, est non commodo luctus, nisi erat porttitor ligula,
         eget lacinia odio sem nec elit.</p>
-        <p>Item I give and bequeath unto my loving wife Margaret Hale all my
+        <p>Item I give and bequeath unto my loving wife Margaret Testwood all my
         wages due unto me from the Company. Sed posuere consectetur est at
         lobortis. Fusce dapibus, tellus ac cursus commodo, tortor mauris
         condimentum nibh, ut fermentum massa justo sit amet risus. Morbi leo
@@ -96,9 +99,9 @@ source:
     # Short transcription: shown in full, no toggle.
     - id: test-2
       first_name: William
-      last_name: Ashby
+      last_name: Tester
       additional_names:
-        - 'Executor: Robert Ashby'
+        - 'Executor: Robert Tester'
         - 'Witness: Henry Dale'
       date_of_will: '1607-05-20'
       date_of_probate: '1610-11-08'
@@ -124,7 +127,7 @@ source:
         Vestibulum id ligula porta felis euismod semper. Cum sociis natoque
         penatibus et magnis dis parturient montes, nascetur ridiculus mus.
         Aenean lacinia bibendum nulla sed consectetur.</p>
-        <p>Item I give unto my brother Robert Ashby all my tools and chest.
+        <p>Item I give unto my brother Robert Tester all my tools and chest.
         Praesent commodo cursus magna, vel scelerisque nisl consectetur et.
         Etiam porta sem malesuada magna mollis euismod. Duis mollis, est non
         commodo luctus, nisi erat porttitor ligula, eget lacinia odio sem nec
@@ -136,9 +139,9 @@ source:
     # Year-only dates and two voyages.
     - id: test-3
       first_name: Edmund
-      last_name: Thorne
+      last_name: Testerton
       additional_names:
-        - 'Executrix: Joan Thorne'
+        - 'Executrix: Joan Testerton'
         - 'Witness: Nicholas Payne'
         - 'Witness: Giles Barker'
       date_of_will: '1610-01-01'
@@ -175,7 +178,7 @@ source:
         dolor auctor. Morbi leo risus, porta ac consectetur ac, vestibulum at
         eros. Nulla vitae elit libero, a pharetra augue. Aenean eu leo quam.
         Pellentesque ornare sem lacinia quam venenatis vestibulum.</p>
-        <p>The rest of my goods I give unto Joan Thorne, whom I make my
+        <p>The rest of my goods I give unto Joan Testerton, whom I make my
         executrix, for the bringing up of my children. Cras mattis
         consectetur purus sit amet fermentum. Donec sed odio dui. Fusce
         dapibus, tellus ac cursus commodo, tortor mauris condimentum nibh.
@@ -187,9 +190,9 @@ source:
     # shown in full; probate long after the will.
     - id: test-4
       first_name: Christopher
-      last_name: Langley
+      last_name: Testley
       additional_names:
-        - 'Executor: Anne Langley'
+        - 'Executor: Anne Testley'
         - 'Overseer: Captain Thomas Best'
       date_of_will: '1612-02-09'
       date_of_probate: '1617-06-23'
@@ -222,7 +225,7 @@ source:
         mollis euismod. Duis mollis, est non commodo luctus, nisi erat
         porttitor ligula, eget lacinia odio sem nec elit. Maecenas faucibus
         mollis interdum.</p>
-        <p>Item I give unto my wife Anne Langley my gold ring and all such
+        <p>Item I give unto my wife Anne Testley my gold ring and all such
         wages as shall be due unto me. Sed posuere consectetur est at
         lobortis. Fusce dapibus, tellus ac cursus commodo, tortor mauris
         condimentum nibh, ut fermentum massa justo sit amet risus. Morbi leo
