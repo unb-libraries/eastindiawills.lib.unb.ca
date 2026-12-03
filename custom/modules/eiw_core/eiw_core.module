@@ -139,6 +139,76 @@ function eiw_core_entity_bundle_field_info_alter(array &$fields, \Drupal\Core\En
 }
 
 /**
+ * Implements hook_form_BASE_FORM_ID_alter() for node_form.
+ *
+ * On the will form (adding and editing), checks each voyage's ship once
+ * the will is saved; see eiw_core_will_voyage_ship_warnings().
+ */
+function eiw_core_form_node_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state, string $form_id): void {
+  if ($form_state->getFormObject()->getEntity()->bundle() === 'eiw_will') {
+    $form['actions']['submit']['#submit'][] = 'eiw_core_will_voyage_ship_warnings';
+  }
+}
+
+/**
+ * Form submission handler: warns about ships their voyage doesn't list.
+ *
+ * Each of a will's voyages names a voyage and a ship. Where the voyage lists
+ * its fleet (field_voyage_ships) and the ship goes by none of those names,
+ * the editor gets a warning. Only a warning, after the will has been saved:
+ * the sources don't always agree on who sailed in which ship, so the
+ * combination may be right.
+ *
+ * Runs after the form's own save handler.
+ */
+function eiw_core_will_voyage_ship_warnings(array &$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  $will = $form_state->getFormObject()->getEntity();
+  foreach ($will->get('field_will_voyages')->referencedEntities() as $will_voyage) {
+    $voyage = $will_voyage->get('field_voyage')->entity;
+    $ship = $will_voyage->get('field_ship')->entity;
+    if (!$voyage || !$ship) {
+      continue;
+    }
+    $fleet = array_filter(array_map('trim', array_column($voyage->get('field_voyage_ships')->getValue(), 'value')));
+    if (!$fleet || array_intersect(eiw_core_ship_names($ship), array_map('mb_strtolower', $fleet))) {
+      continue;
+    }
+    \Drupal::messenger()->addWarning(t('The ship %ship is not one of the ships listed for the voyage <a href=":voyage">%voyage</a> (@fleet). The will has been saved; if the combination is a mistake, correct it under "Voyages, Ships, and Roles".', [
+      '%ship' => $ship->label(),
+      ':voyage' => $voyage->toUrl()->toString(),
+      '%voyage' => $voyage->label(),
+      '@fleet' => implode(', ', $fleet),
+    ]));
+  }
+}
+
+/**
+ * Every name a ship went by, lower-cased.
+ *
+ * Its record's title, plus each of its identities' names: the identity's
+ * own label and its former and later names (semicolon-separated). A voyage
+ * may list the ship under any of them, e.g. "Red Dragon" for the Dragon.
+ *
+ * @return string[]
+ *   The names.
+ */
+function eiw_core_ship_names(\Drupal\node\NodeInterface $ship): array {
+  $names = [$ship->label()];
+  if ($ship->hasField('field_ship_identities')) {
+    foreach ($ship->get('field_ship_identities')->referencedEntities() as $identity) {
+      foreach (['field_identity_label', 'field_former_names', 'field_later_names'] as $field) {
+        if ($identity->hasField($field)) {
+          foreach ($identity->get($field) as $item) {
+            array_push($names, ...explode(';', (string) $item->value));
+          }
+        }
+      }
+    }
+  }
+  return array_values(array_unique(array_filter(array_map(fn(string $name): string => mb_strtolower(trim($name)), $names))));
+}
+
+/**
  * Implements hook_form_FORM_ID_alter().
  */
 function eiw_core_form_node_eiw_will_form_alter(&$form, \Drupal\Core\Form\FormStateInterface $form_state, $form_id) {

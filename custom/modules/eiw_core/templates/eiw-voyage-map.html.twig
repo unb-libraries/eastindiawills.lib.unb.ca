@@ -21,6 +21,9 @@
  * - label_size: Port label size, in map units.
  * - show_legend: Whether there's more than one route to toggle.
  * - has_homeward: Whether any route has a homeward leg.
+ *
+ * Under every map, a note on where its routes come from, at the far end of
+ * the legend row (or alone, on maps without a legend).
  * - base_map: The base map image URL.
  */
 #}
@@ -49,26 +52,25 @@
       </g>
     {% endfor %}
   </svg>
-  {% if show_legend or has_homeward %}
-    <figcaption class="eiw-voyage-map__legend">
-      {% if show_legend %}
-        <fieldset class="eiw-voyage-map__routes">
-          <legend class="visually-hidden">{{ 'Show routes'|t }}</legend>
-          {% for route in routes %}
-            <label class="eiw-voyage-map__route-toggle eiw-voyage-map--c{{ route.colour }}">
-              <input type="checkbox" class="eiw-voyage-map__toggle" value="{{ route.index }}" checked>
-              <span class="eiw-voyage-map__swatch" aria-hidden="true"></span>
-              {{ route.label }}
-            </label>
-          {% endfor %}
-        </fieldset>
-      {% endif %}
-      {% if has_homeward %}
-        <span class="eiw-voyage-map__key">
-          <span class="eiw-voyage-map__key-line eiw-voyage-map__key-line--outbound" aria-hidden="true"></span>{{ 'Outbound'|t }}
-          <span class="eiw-voyage-map__key-line eiw-voyage-map__key-line--homeward" aria-hidden="true"></span>{{ 'Homeward'|t }}
-        </span>
-      {% endif %}
-    </figcaption>
-  {% endif %}
+  <figcaption class="eiw-voyage-map__legend">
+    {% if show_legend %}
+      <fieldset class="eiw-voyage-map__routes">
+        <legend class="visually-hidden">{{ 'Show routes'|t }}</legend>
+        {% for route in routes %}
+          <label class="eiw-voyage-map__route-toggle eiw-voyage-map--c{{ route.colour }}">
+            <input type="checkbox" class="eiw-voyage-map__toggle" value="{{ route.index }}" checked>
+            <span class="eiw-voyage-map__swatch" aria-hidden="true"></span>
+            {{ route.label }}
+          </label>
+        {% endfor %}
+      </fieldset>
+    {% endif %}
+    {% if has_homeward %}
+      <span class="eiw-voyage-map__key">
+        <span class="eiw-voyage-map__key-line eiw-voyage-map__key-line--outbound" aria-hidden="true"></span>{{ 'Outbound'|t }}
+        <span class="eiw-voyage-map__key-line eiw-voyage-map__key-line--homeward" aria-hidden="true"></span>{{ 'Homeward'|t }}
+      </span>
+    {% endif %}
+    <p class="eiw-voyage-map__note">{{ 'Drawn from public records of port calls and sailings, which vary in how surely they place a ship; the map shares that uncertainty. Credit belongs to the sources cited for each voyage.'|t }}</p>
+  </figcaption>
 </figure>

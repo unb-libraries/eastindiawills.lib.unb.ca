@@ -11,7 +11,7 @@ field_name: field_will_voyages
 entity_type: node
 bundle: eiw_will
 label: 'Voyages, Ships, and Roles'
-description: 'Enter each combination of voyage, ship, and role covered by the current will. Click the button below to add a new set.'
+description: 'Enter each combination of voyage, ship, and role covered by the current will. Click the button below to add a new set. The will''s page shows a map of its voyages only when at least one of them names a voyage: a voyage left empty or set to "Unknown" has no route to draw.'
 required: false
 translatable: false
 default_value: {  }
