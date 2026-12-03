@@ -208,7 +208,8 @@ a.eiw-source {
 
 // Related wills (node--eiw_voyage/ship.html.twig): the last row of a voyage
 // or ship, a table of wills like the /wills results. Its voyages column's
-// labels are in style.scss.
+// labels are in style.scss. Marital status and source type pages list
+// their wills the same way (eiw_core_taxonomy_term_view()).
 .eiw-related {
   padding-top: 1.25rem;
 

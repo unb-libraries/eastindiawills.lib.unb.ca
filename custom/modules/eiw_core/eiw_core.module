@@ -35,6 +35,19 @@ const EIW_CORE_KEYWORDS_PAGE_UUID = '3087f3b6-ad54-4bda-a3c9-27b0f0055fef';
 /**
  * The project introduction: the default text of the landing and About pages.
  */
+/**
+ * Vocabularies whose term pages list their wills, and where the term goes
+ * among the audit_wills view's contextual filters (voyage, ship, role,
+ * court, marital status, source type).
+ *
+ * Courts and keywords aren't here: they link to a /wills search instead
+ * (eiw_core_preprocess_node()).
+ */
+const EIW_CORE_TERM_WILLS_ARGUMENT = [
+  'eiw_marital_statuses' => 4,
+  'eiw_source_types' => 5,
+];
+
 const EIW_CORE_INTRO_TEXT = '<p>This collection brings together nearly 1,500 wills belonging to men who sailed aboard the East India Company’s ships during its formative years (1600–1625). These were arduous, multi-year voyages, often marked by extraordinarily high mortality rates. Estimates suggest that as many as 60% of those who embarked on these early voyages did not survive the journey. While this human toll was devastating for the men involved and the families they left behind, the wills they created offer an exceptional and largely untapped resource for historical research.</p>'
   . '<p>By bringing together digitized wills, transcriptions and carefully curated metadata, this project aims to facilitate large-scale analysis of these remarkable primary sources. Collectively, these final testaments provide a window into the lives, relationships and experiences of early East India Company voyagers, offering insights into marital status and family structures, commercial activities and trading goods, networks of debt and credit aboard ship, apprenticeship and employment, religious beliefs, and the provision of medical care at sea.</p>'
   . '<p>Much more than records of death and inheritance, these documents offer a rare opportunity to reconstruct the social, economic and personal worlds of the men who participated in the Company’s earliest voyages. We hope this collection will support new avenues of inquiry and provide historians and other researchers with a rich foundation for exploring the human experience behind the expansion of early English maritime trade.</p>';
@@ -732,6 +745,58 @@ function eiw_core_node_view(array &$build, \Drupal\Core\Entity\EntityInterface $
   }
   if ($voyages && ($map = \Drupal::service('eiw_core.voyage_map_builder')->build(array_values($voyages)))) {
     $build['eiw_voyage_map'] = $map;
+  }
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_view() for taxonomy_term entities.
+ *
+ * A marital status's or source type's page lists its wills in the same
+ * "Related wills" table as a voyage or ship page (node--eiw_voyage.html.twig),
+ * in place of the default list of teasers (eiw_core_views_query_alter()).
+ */
+function eiw_core_taxonomy_term_view(array &$build, \Drupal\Core\Entity\EntityInterface $term, \Drupal\Core\Entity\Display\EntityViewDisplayInterface $display, string $view_mode): void {
+  $position = EIW_CORE_TERM_WILLS_ARGUMENT[$term->bundle()] ?? NULL;
+  if ($position === NULL || $view_mode !== 'full') {
+    return;
+  }
+  $arguments = array_fill(0, $position, 'all');
+  $arguments[] = $term->id();
+  $build['eiw_related_wills'] = [
+    '#type' => 'container',
+    '#attributes' => ['class' => ['eiw-related']],
+    '#weight' => 100,
+    'label' => [
+      '#type' => 'html_tag',
+      '#tag' => 'h2',
+      '#value' => t('Related wills'),
+      '#attributes' => ['class' => ['eiw-related__label']],
+    ],
+    'view' => [
+      '#type' => 'view',
+      '#name' => 'audit_wills',
+      '#display_id' => 'page_1',
+      '#arguments' => $arguments,
+    ],
+  ];
+}
+
+/**
+ * Implements hook_views_query_alter().
+ *
+ * Empties the default term page's list of teasers (views.view.taxonomy_term)
+ * for the vocabularies whose terms list their wills themselves
+ * (eiw_core_taxonomy_term_view()). The term itself, in the view's header,
+ * still shows.
+ */
+function eiw_core_views_query_alter(\Drupal\views\ViewExecutable $view, \Drupal\views\Plugin\views\query\QueryPluginBase $query): void {
+  if ($view->id() !== 'taxonomy_term' || !$query instanceof \Drupal\views\Plugin\views\query\Sql) {
+    return;
+  }
+  $tid = $view->args[0] ?? NULL;
+  $term = is_numeric($tid) ? \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($tid) : NULL;
+  if ($term && isset(EIW_CORE_TERM_WILLS_ARGUMENT[$term->bundle()])) {
+    $query->addWhereExpression(0, '1 = 0');
   }
 }
 
