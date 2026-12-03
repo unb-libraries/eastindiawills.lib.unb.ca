@@ -801,6 +801,32 @@ function eiw_core_views_query_alter(\Drupal\views\ViewExecutable $view, \Drupal\
 }
 
 /**
+ * Implements hook_query_TAG_alter() for the audit_wills view.
+ *
+ * One row per will. The view joins each will to its "Voyages, Ships, and
+ * Roles" paragraphs (for the voyage, ship and role filters), so a will with
+ * two of them came out twice: on /audit-wills, and in the related wills of
+ * a ship it sailed twice or of a marital status or source type. Views
+ * selects the joined paragraph's ID (to load it, though no field shows it)
+ * after hook_views_query_alter() has run, so it's dropped here, from the
+ * finished query and its count query, which then can be DISTINCT.
+ */
+function eiw_core_query_views_audit_wills_alter(\Drupal\Core\Database\Query\AlterableInterface $query): void {
+  $view = $query->getMetaData('view');
+  $alias = $view?->relationship['field_will_voyages']->alias ?? NULL;
+  if (!$alias || !$query instanceof \Drupal\Core\Database\Query\SelectInterface) {
+    return;
+  }
+  $fields = &$query->getFields();
+  foreach ($fields as $key => $field) {
+    if ($field['table'] === $alias) {
+      unset($fields[$key]);
+    }
+  }
+  $query->distinct();
+}
+
+/**
  * Adds the "sign in with SAML" notice to the landing page for anonymous users.
  *
  * The landing page is the only page anonymous visitors can see (see

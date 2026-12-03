@@ -85,6 +85,7 @@ function eastindiawills_unb_lib_ca_preprocess_page(&$variables) {
  * node title itself (see EiwCoreHelper::eiwWillDisplayTitle()).
  */
 function eastindiawills_unb_lib_ca_preprocess_page_title(&$variables) {
+  _eastindiawills_unb_lib_ca_term_page_title($variables);
   $node = \Drupal::routeMatch()->getParameter('node');
   if (!$node instanceof \Drupal\node\NodeInterface || $node->bundle() !== 'eiw_will') {
     return;
@@ -92,6 +93,35 @@ function eastindiawills_unb_lib_ca_preprocess_page_title(&$variables) {
   $variables['title'] = EiwCoreHelper::eiwWillDisplayTitle($node);
   CacheableMetadata::createFromRenderArray($variables)
     ->addCacheableDependency($node)
+    ->applyTo($variables);
+}
+
+/**
+ * Names what a marital status's or source type's page is about.
+ *
+ * Those pages list the wills with that term (eiw_core_taxonomy_term_view()),
+ * and a bare "Widowed" or "Original" as the title doesn't say so; this
+ * makes it "Marital Status: Widowed", "Source Type: Original".
+ */
+function _eastindiawills_unb_lib_ca_term_page_title(array &$variables): void {
+  $route_match = \Drupal::routeMatch();
+  if ($route_match->getRouteName() !== 'entity.taxonomy_term.canonical') {
+    return;
+  }
+  $term = $route_match->getParameter('taxonomy_term');
+  if (is_numeric($term)) {
+    $term = \Drupal::entityTypeManager()->getStorage('taxonomy_term')->load($term);
+  }
+  $labels = [
+    'eiw_marital_statuses' => t('Marital Status'),
+    'eiw_source_types' => t('Source Type'),
+  ];
+  if (!$term instanceof \Drupal\taxonomy\TermInterface || !isset($labels[$term->bundle()])) {
+    return;
+  }
+  $variables['title'] = t('@label: @term', ['@label' => $labels[$term->bundle()], '@term' => $term->label()]);
+  CacheableMetadata::createFromRenderArray($variables)
+    ->addCacheableDependency($term)
     ->applyTo($variables);
 }
 
