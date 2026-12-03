@@ -241,9 +241,12 @@ function _eastindiawills_unb_lib_ca_preprocess_ship_identity(array &$variables):
  * Links a voyage's ship names to their Ship pages.
  *
  * field_voyage_ships keeps the fleet's names as researched, since many of
- * its ships have no Ship record. A name matching a Ship's title (ignoring
- * case) that the viewer can see links to it; the others stay text. The
- * field varies with the Ship list, so it's cached against it.
+ * its ships have no Ship record. A name links to the Ship record (one the
+ * viewer can see) that went by it, ignoring case: one titled with it, or
+ * failing that one with an identity of that name, e.g. "Guest" for the
+ * record titled "The Guest" (see eiw_core_ship_names(), which the will
+ * form's ship check uses too). The others stay text. The field varies with
+ * the Ship list, so it's cached against it.
  *
  * @param array $variables
  *   The field template variables.
@@ -255,20 +258,31 @@ function _eastindiawills_unb_lib_ca_link_ship_names(array &$variables): void {
   foreach ($variables['element']['#items'] as $item) {
     $names[] = (string) $item->value;
   }
-  $ships = [];
-  if ($names) {
-    $storage = \Drupal::entityTypeManager()->getStorage('node');
-    $ids = $storage->getQuery()
-      ->accessCheck(TRUE)
-      ->condition('type', 'eiw_ship')
-      ->condition('title', $names, 'IN')
-      ->execute();
-    foreach ($storage->loadMultiple($ids) as $ship) {
-      $ships[mb_strtolower($ship->label())] = $ship;
+  if (!$names) {
+    $cacheability->applyTo($variables);
+    return;
+  }
+
+  // Each name a ship went by, to its ship: titles first, so a ship titled
+  // with a name wins over another that only has it as an identity name.
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $ids = $storage->getQuery()
+    ->accessCheck(TRUE)
+    ->condition('type', 'eiw_ship')
+    ->execute();
+  $ships = $storage->loadMultiple($ids);
+  $by_name = [];
+  foreach ($ships as $ship) {
+    $by_name[mb_strtolower(trim($ship->label()))] = $ship;
+  }
+  foreach ($ships as $ship) {
+    foreach (eiw_core_ship_names($ship) as $name) {
+      $by_name[$name] ??= $ship;
     }
   }
+
   foreach ($names as $delta => $name) {
-    $ship = $ships[mb_strtolower($name)] ?? NULL;
+    $ship = $by_name[mb_strtolower(trim($name))] ?? NULL;
     if ($ship && isset($variables['items'][$delta])) {
       $variables['items'][$delta]['content'] = [
         '#type' => 'link',
