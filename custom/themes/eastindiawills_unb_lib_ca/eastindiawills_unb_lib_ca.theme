@@ -2,6 +2,7 @@
 
 use Drupal\Component\Utility\Html;
 use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Render\Element;
 use Drupal\Core\Render\BubbleableMetadata;
 use Drupal\Core\Render\Markup;
 use Drupal\eiw_core\EiwCoreHelper;
@@ -109,6 +110,9 @@ function eastindiawills_unb_lib_ca_preprocess_node(&$variables) {
   $node = $variables['node'];
   if (in_array($node->bundle(), ['eiw_voyage', 'eiw_ship'], TRUE)) {
     $variables['content_attributes']['class'][] = 'eiw-record';
+  }
+  if ($node->bundle() === 'eiw_voyage') {
+    _eastindiawills_unb_lib_ca_drop_unknown_ships($variables);
   }
   elseif ($node->bundle() === 'eiw_will') {
     _eastindiawills_unb_lib_ca_preprocess_will($variables);
@@ -238,51 +242,56 @@ function _eastindiawills_unb_lib_ca_preprocess_ship_identity(array &$variables):
 }
 
 /**
+ * Leaves out the voyage's ship names that have no Ship record.
+ *
+ * field_voyage_ships keeps the fleet's names as researched, but the page
+ * lists only the ships with a Ship record the viewer can see (each linked
+ * to it; see _eastindiawills_unb_lib_ca_link_ship_names()); the "Ships" row
+ * goes altogether if none has one. The stored names are kept, so a ship
+ * appears once its record is added.
+ *
+ * @param array $variables
+ *   The node template variables.
+ */
+function _eastindiawills_unb_lib_ca_drop_unknown_ships(array &$variables): void {
+  if (empty($variables['content']['field_voyage_ships'])) {
+    return;
+  }
+  $field = &$variables['content']['field_voyage_ships'];
+  $ships = _eastindiawills_unb_lib_ca_ships_by_name();
+  foreach (Element::children($field) as $delta) {
+    if (!isset($ships[mb_strtolower(trim((string) $field['#items'][$delta]->value))])) {
+      unset($field[$delta]);
+    }
+  }
+  CacheableMetadata::createFromRenderArray($field)
+    ->addCacheTags(['node_list:eiw_ship'])
+    ->addCacheContexts(['user.permissions'])
+    ->applyTo($field);
+  if (!Element::children($field)) {
+    // Keep the cacheability, drop the row.
+    $field = ['#cache' => $field['#cache']];
+  }
+}
+
+/**
  * Links a voyage's ship names to their Ship pages.
  *
- * field_voyage_ships keeps the fleet's names as researched, since many of
- * its ships have no Ship record. A name links to the Ship record (one the
- * viewer can see) that went by it, ignoring case: one titled with it, or
- * failing that one with an identity of that name, e.g. "Guest" for the
- * record titled "The Guest" (see eiw_core_ship_names(), which the will
- * form's ship check uses too). The others stay text. The field varies with
- * the Ship list, so it's cached against it.
+ * Each name links to the Ship record that went by it (see
+ * _eastindiawills_unb_lib_ca_ships_by_name()); on the voyage page, names
+ * without one have already been left out.
  *
  * @param array $variables
  *   The field template variables.
  */
 function _eastindiawills_unb_lib_ca_link_ship_names(array &$variables): void {
   $cacheability = CacheableMetadata::createFromRenderArray($variables)
-    ->addCacheTags(['node_list:eiw_ship']);
-  $names = [];
-  foreach ($variables['element']['#items'] as $item) {
-    $names[] = (string) $item->value;
-  }
-  if (!$names) {
-    $cacheability->applyTo($variables);
-    return;
-  }
-
-  // Each name a ship went by, to its ship: titles first, so a ship titled
-  // with a name wins over another that only has it as an identity name.
-  $storage = \Drupal::entityTypeManager()->getStorage('node');
-  $ids = $storage->getQuery()
-    ->accessCheck(TRUE)
-    ->condition('type', 'eiw_ship')
-    ->execute();
-  $ships = $storage->loadMultiple($ids);
-  $by_name = [];
-  foreach ($ships as $ship) {
-    $by_name[mb_strtolower(trim($ship->label()))] = $ship;
-  }
-  foreach ($ships as $ship) {
-    foreach (eiw_core_ship_names($ship) as $name) {
-      $by_name[$name] ??= $ship;
-    }
-  }
-
-  foreach ($names as $delta => $name) {
-    $ship = $by_name[mb_strtolower(trim($name))] ?? NULL;
+    ->addCacheTags(['node_list:eiw_ship'])
+    ->addCacheContexts(['user.permissions']);
+  $ships = _eastindiawills_unb_lib_ca_ships_by_name();
+  foreach ($variables['element']['#items'] as $delta => $item) {
+    $name = (string) $item->value;
+    $ship = $ships[mb_strtolower(trim($name))] ?? NULL;
     if ($ship && isset($variables['items'][$delta])) {
       $variables['items'][$delta]['content'] = [
         '#type' => 'link',
@@ -293,6 +302,38 @@ function _eastindiawills_unb_lib_ca_link_ship_names(array &$variables): void {
     }
   }
   $cacheability->applyTo($variables);
+}
+
+/**
+ * The Ship records the viewer can see, by every name they went by.
+ *
+ * Keyed by lower-cased name: each record's title, then the names of its
+ * identities (eiw_core_ship_names(), which the will form's ship check uses
+ * too), e.g. "Guest" for the record titled "The Guest". A title wins over
+ * another record's identity name.
+ *
+ * @return \Drupal\node\NodeInterface[]
+ *   The ships, by name.
+ */
+function _eastindiawills_unb_lib_ca_ships_by_name(): array {
+  $ships = &drupal_static(__FUNCTION__);
+  if (!isset($ships)) {
+    $storage = \Drupal::entityTypeManager()->getStorage('node');
+    $records = $storage->loadMultiple($storage->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('type', 'eiw_ship')
+      ->execute());
+    $ships = [];
+    foreach ($records as $ship) {
+      $ships[mb_strtolower(trim($ship->label()))] = $ship;
+    }
+    foreach ($records as $ship) {
+      foreach (eiw_core_ship_names($ship) as $name) {
+        $ships[$name] ??= $ship;
+      }
+    }
+  }
+  return $ships;
 }
 
 /**
