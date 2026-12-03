@@ -7,40 +7,30 @@ dependencies:
     - field.field.paragraph.eiw_will_voyage.field_ship
     - field.field.paragraph.eiw_will_voyage.field_voyage
     - paragraphs.paragraphs_type.eiw_will_voyage
+  module:
+    - options
 id: paragraph.eiw_will_voyage.default
 targetEntityType: paragraph
 bundle: eiw_will_voyage
 mode: default
 content:
   field_role:
-    type: entity_reference_autocomplete
+    type: options_select
     weight: 2
     region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
+    settings: {  }
     third_party_settings: {  }
   field_ship:
-    type: entity_reference_autocomplete
+    type: options_select
     weight: 1
     region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
+    settings: {  }
     third_party_settings: {  }
   field_voyage:
-    type: entity_reference_autocomplete
+    type: options_select
     weight: 0
     region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: ''
+    settings: {  }
     third_party_settings: {  }
 hidden:
   created: true
