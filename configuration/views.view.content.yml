@@ -81,8 +81,8 @@ display:
           type: boolean
           settings:
             format: custom
-            format_custom_true: '1'
             format_custom_false: ''
+            format_custom_true: '1'
           group_column: value
           group_rows: true
           delta_limit: 0
