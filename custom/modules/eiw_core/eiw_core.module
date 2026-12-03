@@ -139,6 +139,134 @@ function eiw_core_entity_bundle_field_info_alter(array &$fields, \Drupal\Core\En
 }
 
 /**
+ * Implements hook_ENTITY_TYPE_predelete() for node entities.
+ *
+ * Before a will is deleted, notes every will voyage paragraph it or any of
+ * its revisions references, for eiw_core_node_delete() to clean up once the
+ * will's own references are gone.
+ */
+function eiw_core_node_predelete(\Drupal\node\NodeInterface $node): void {
+  if ($node->bundle() !== 'eiw_will' || !$node->hasField('field_will_voyages')) {
+    return;
+  }
+  $ids = array_column($node->get('field_will_voyages')->getValue(), 'target_id');
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $mapping = $storage->getTableMapping();
+  $definition = $node->get('field_will_voyages')->getFieldDefinition()->getFieldStorageDefinition();
+  $table = $mapping->getDedicatedRevisionTableName($definition);
+  $column = $mapping->getFieldColumnName($definition, 'target_id');
+  $ids = array_merge($ids, \Drupal::database()->select($table, 'r')
+    ->fields('r', [$column])
+    ->condition('entity_id', $node->id())
+    ->execute()
+    ->fetchCol());
+  $pending = &drupal_static('eiw_core_will_voyages_to_check', []);
+  $pending[$node->id()] = array_unique(array_map('intval', $ids));
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_delete() for node entities.
+ *
+ * Deletes the deleted will's voyage paragraphs: field_will_voyages is a
+ * plain entity reference, so Paragraphs doesn't. Only those nothing else
+ * references (see eiw_core_orphaned_will_voyages()).
+ */
+function eiw_core_node_delete(\Drupal\node\NodeInterface $node): void {
+  $pending = &drupal_static('eiw_core_will_voyages_to_check', []);
+  $ids = $pending[$node->id()] ?? [];
+  unset($pending[$node->id()]);
+  $orphans = eiw_core_orphaned_will_voyages($ids);
+  if (!$orphans) {
+    return;
+  }
+  $storage = \Drupal::entityTypeManager()->getStorage('paragraph');
+  $storage->delete($storage->loadMultiple($orphans));
+  \Drupal::logger('eiw_core')->notice('Deleted @count voyage paragraph(s) of deleted will @nid.', [
+    '@count' => count($orphans),
+    '@nid' => $node->id(),
+  ]);
+}
+
+/**
+ * Of the given paragraph IDs, the will voyages nothing references.
+ *
+ * A paragraph counts as orphaned only if it is a will voyage
+ * (eiw_will_voyage) and no field able to reference paragraphs, on any
+ * entity type, references it: neither in current data nor in any revision.
+ * Every such field is checked, not just field_will_voyages, so a paragraph
+ * still in use anywhere is never returned.
+ *
+ * Fails safe: if a field that can reference paragraphs keeps its values
+ * where this can't check them (a base field), it returns nothing.
+ *
+ * @param int[] $ids
+ *   Paragraph IDs.
+ *
+ * @return int[]
+ *   The orphaned ones.
+ */
+function eiw_core_orphaned_will_voyages(array $ids): array {
+  $ids = array_values(array_unique(array_filter(array_map('intval', $ids))));
+  if (!$ids) {
+    return [];
+  }
+  $entity_type_manager = \Drupal::entityTypeManager();
+  $field_manager = \Drupal::service('entity_field.manager');
+  $database = \Drupal::database();
+
+  // Only will voyages.
+  $candidates = [];
+  foreach (array_chunk($ids, 1000) as $chunk) {
+    $candidates = array_merge($candidates, array_map('intval', $entity_type_manager->getStorage('paragraph')->getQuery()
+      ->accessCheck(FALSE)
+      ->condition('id', $chunk, 'IN')
+      ->condition('type', 'eiw_will_voyage')
+      ->execute()));
+  }
+  $candidates = array_values(array_unique($candidates));
+
+  // Drop any referenced from any paragraph reference field's data or
+  // revision table.
+  $checked_will_voyages = FALSE;
+  foreach ($field_manager->getFieldMap() as $entity_type_id => $fields) {
+    foreach ($fields as $field_name => $info) {
+      if (!in_array($info['type'], ['entity_reference', 'entity_reference_revisions'], TRUE)) {
+        continue;
+      }
+      $definition = $field_manager->getFieldStorageDefinitions($entity_type_id)[$field_name] ?? NULL;
+      if (!$definition || $definition->getSetting('target_type') !== 'paragraph') {
+        continue;
+      }
+      $mapping = $entity_type_manager->getStorage($entity_type_id)->getTableMapping();
+      if (!$mapping->requiresDedicatedTableStorage($definition)) {
+        return [];
+      }
+      $column = $mapping->getFieldColumnName($definition, 'target_id');
+      $tables = [$mapping->getDedicatedDataTableName($definition)];
+      if ($entity_type_manager->getDefinition($entity_type_id)->isRevisionable()) {
+        $tables[] = $mapping->getDedicatedRevisionTableName($definition);
+      }
+      foreach ($tables as $table) {
+        if (!$database->schema()->tableExists($table)) {
+          return [];
+        }
+        foreach (array_chunk($candidates, 1000) as $chunk) {
+          $referenced = $database->select($table, 't')
+            ->fields('t', [$column])
+            ->condition($column, $chunk, 'IN')
+            ->execute()
+            ->fetchCol();
+          $candidates = array_values(array_diff($candidates, array_map('intval', $referenced)));
+        }
+      }
+      $checked_will_voyages = $checked_will_voyages || ($entity_type_id === 'node' && $field_name === 'field_will_voyages');
+    }
+  }
+  // Nothing is orphaned unless the will voyages field itself was checked.
+  return $checked_will_voyages ? $candidates : [];
+}
+
+/**
  * Implements hook_form_BASE_FORM_ID_alter() for node_form.
  *
  * On the will form (adding and editing), checks each voyage's ship once
