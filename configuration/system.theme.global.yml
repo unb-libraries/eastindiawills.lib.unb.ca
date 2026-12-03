@@ -1,10 +1,10 @@
 _core:
   default_config_hash: 3qY7PfXvJcCtBPQpb9FxxBgXtUGFzx8JVakfWiNNYzw
 favicon:
-  mimetype: image/vnd.microsoft.icon
-  path: ''
+  mimetype: image/svg+xml
+  path: themes/custom/eastindiawills_unb_lib_ca/dist/img/favicon.svg
   url: ''
-  use_default: true
+  use_default: false
 features:
   comment_user_picture: true
   comment_user_verification: true

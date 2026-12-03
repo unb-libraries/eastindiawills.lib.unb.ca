@@ -10,4 +10,5 @@ logo:
   path: ''
 favicon:
   use_default: 0
-  path: ''
+  path: themes/custom/eastindiawills_unb_lib_ca/dist/img/favicon.svg
+  mimetype: image/svg+xml
