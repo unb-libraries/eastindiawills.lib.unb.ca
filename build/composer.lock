@@ -2100,10 +2100,6 @@
                 {
                     "name": "Stalski",
                     "homepage": "https://www.drupal.org/user/322618"
-                },
-                {
-                    "name": "swentel",
-                    "homepage": "https://www.drupal.org/user/107403"
                 }
             ],
             "description": "Provides the field_group module.",
@@ -3075,27 +3071,27 @@
         },
         {
             "name": "drupal/pdfpreview",
-            "version": "1.2.0",
+            "version": "1.3.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/pdfpreview.git",
-                "reference": "8.x-1.2"
+                "reference": "8.x-1.3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/pdfpreview-8.x-1.2.zip",
-                "reference": "8.x-1.2",
-                "shasum": "51320dc365d35b0b5b4525ccc0ccbb793a74b8fb"
+                "url": "https://ftp.drupal.org/files/projects/pdfpreview-8.x-1.3.zip",
+                "reference": "8.x-1.3",
+                "shasum": "c4f2fd393b520c7516a6509fdf7a4ddabb4a165b"
             },
             "require": {
-                "drupal/core": "^10 || ^11",
-                "drupal/imagemagick": "^3.7 || ^4.0"
+                "drupal/core": "^10.3 || ^11 || ^12",
+                "drupal/imagemagick": "^4.0 || ^5.0"
             },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "8.x-1.2",
-                    "datestamp": "1717712996",
+                    "version": "8.x-1.3",
+                    "datestamp": "1797375133",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -3115,19 +3111,18 @@
                 {
                     "name": "mstrelan",
                     "homepage": "https://www.drupal.org/user/314289"
-                },
-                {
-                    "name": "pbuyle",
-                    "homepage": "https://www.drupal.org/user/215342"
                 }
             ],
             "description": "PDFPreview lets you show a preview of PDF files.",
             "homepage": "https://drupal.org/project/pdfpreview",
+            "keywords": [
+                "Actively maintained"
+            ],
             "support": {
                 "source": "https://cgit.drupalcode.org/pdfpreview",
                 "issues": "https://drupal.org/project/issues/pdfpreview"
             },
-            "published-time": "2024-06-06T22:29:50+00:00"
+            "published-time": "2026-12-15T22:50:56+00:00"
         },
         {
             "name": "drupal/rat",
@@ -3549,6 +3544,10 @@
             ],
             "description": "Provides an extensive MIME types management API",
             "homepage": "https://www.drupal.org/project/sophron",
+            "keywords": [
+                "Actively maintained",
+                "Developer tools"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/sophron"
             },
@@ -3556,17 +3555,17 @@
         },
         {
             "name": "drupal/tagify",
-            "version": "1.2.55",
+            "version": "1.2.56",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/tagify.git",
-                "reference": "1.2.55"
+                "reference": "1.2.56"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/tagify-1.2.55.zip",
-                "reference": "1.2.55",
-                "shasum": "ebae0bd1cdee2ad49afcd921e0f09d3e23b7efab"
+                "url": "https://ftp.drupal.org/files/projects/tagify-1.2.56.zip",
+                "reference": "1.2.56",
+                "shasum": "97c1f69b5e2990bb291ac9599a5fbaebc57c9713"
             },
             "require": {
                 "drupal/core": "^8.8 || ^9 || ^10 || ^11"
@@ -3582,8 +3581,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "1.2.55",
-                    "datestamp": "1791358129",
+                    "version": "1.2.56",
+                    "datestamp": "1797424280",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -3610,7 +3609,7 @@
                 "source": "https://git.drupalcode.org/project/tagify",
                 "issues": "https://www.drupal.org/project/issues/tagify"
             },
-            "published-time": "2026-10-07T07:28:28+00:00"
+            "published-time": "2026-12-16T12:30:59+00:00"
         },
         {
             "name": "drupal/text_with_summary",
@@ -3656,6 +3655,10 @@
             ],
             "description": "Defines the text_with_summary field type.",
             "homepage": "https://drupal.org/project/text_with_summary",
+            "keywords": [
+                "Actively maintained",
+                "Content display"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/text_with_summary",
                 "issues": "https://drupal.org/project/issues/text_with_summary"
@@ -4319,16 +4322,16 @@
         },
         {
             "name": "guzzlehttp/guzzle",
-            "version": "8.8.0",
+            "version": "8.8.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/guzzle.git",
-                "reference": "e36dbec8b6ba03509000a76fbc4752a6a06feb19"
+                "reference": "fbc5dc33a2e3acbac915b72caa9a61340c4103e4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/e36dbec8b6ba03509000a76fbc4752a6a06feb19",
-                "reference": "e36dbec8b6ba03509000a76fbc4752a6a06feb19",
+                "url": "https://api.github.com/repos/guzzle/guzzle/zipball/fbc5dc33a2e3acbac915b72caa9a61340c4103e4",
+                "reference": "fbc5dc33a2e3acbac915b72caa9a61340c4103e4",
                 "shasum": ""
             },
             "require": {
@@ -4426,7 +4429,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/guzzle/issues",
-                "source": "https://github.com/guzzle/guzzle/tree/8.8.0"
+                "source": "https://github.com/guzzle/guzzle/tree/8.8.1"
             },
             "funding": [
                 {
@@ -4442,8 +4445,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:26:41+00:00",
-            "published-time": "2026-12-15T23:27:11+00:00"
+            "time": "2026-12-17T00:46:46+00:00",
+            "published-time": "2026-12-17T00:48:01+00:00"
         },
         {
             "name": "guzzlehttp/promises",
@@ -4532,16 +4535,16 @@
         },
         {
             "name": "guzzlehttp/psr7",
-            "version": "3.6.2",
+            "version": "3.7.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/guzzle/psr7.git",
-                "reference": "508025c8526a1b38b6a00e2323e574aeab168e48"
+                "reference": "97cc897a292daba6e5d89d864d9012edb8d2d2f4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/guzzle/psr7/zipball/508025c8526a1b38b6a00e2323e574aeab168e48",
-                "reference": "508025c8526a1b38b6a00e2323e574aeab168e48",
+                "url": "https://api.github.com/repos/guzzle/psr7/zipball/97cc897a292daba6e5d89d864d9012edb8d2d2f4",
+                "reference": "97cc897a292daba6e5d89d864d9012edb8d2d2f4",
                 "shasum": ""
             },
             "require": {
@@ -4633,7 +4636,7 @@
             ],
             "support": {
                 "issues": "https://github.com/guzzle/psr7/issues",
-                "source": "https://github.com/guzzle/psr7/tree/3.6.2"
+                "source": "https://github.com/guzzle/psr7/tree/3.7.0"
             },
             "funding": [
                 {
@@ -4649,8 +4652,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-15T23:17:36+00:00",
-            "published-time": "2026-12-15T23:18:28+00:00"
+            "time": "2026-12-17T02:59:12+00:00",
+            "published-time": "2026-12-17T02:59:37+00:00"
         },
         {
             "name": "justinrainbow/json-schema",
